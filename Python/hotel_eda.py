@@ -28,8 +28,8 @@ save(df["Hotel"].value_counts(), "bar", "Bookings by Hotel Type",
      "Bookings", "1_bookings_by_hotel.png")
 
 # 2. Cancellation rate by lead time
-df["Lead Group"] = pd.cut(df["Lead Time"], bins=[-1, 0, 7, 30, 90, 180, np.inf],
-    labels=["0 days", "1-7", "8-30", "31-90", "91-180", "Over 180"])
+df["Lead Group"] = pd.cut(df["Lead Time"], bins=[-1, 7, 30, 90, 180, np.inf],
+    labels=["0-7", "8-30", "31-90", "91-180", "Over 180"])
 save(df.groupby("Lead Group", observed=True)["Cancelled"].mean() * 100, "bar",
      "Cancellation Rate by Lead Time", "Cancellation rate (%)", "2_cancellation_by_lead_time.png")
 
